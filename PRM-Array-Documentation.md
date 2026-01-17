@@ -1,7 +1,7 @@
 # MicroAir EasyZone RV - PRM Array Documentation
 
 ## Overview
-The **PRM (Parameters)** array is a data structure included in the device status response. It contains 4 elements that identify zone information, system state flags, and temperature readings.
+The **PRM (Parameters)** array is a data structure included in the device status response. It contains 4 elements that identify zone information, system state flags, and temperature readings. This is reversed engineered and maybe incomplete or just plain wrong.
 
 ## PRM Array Structure
 
