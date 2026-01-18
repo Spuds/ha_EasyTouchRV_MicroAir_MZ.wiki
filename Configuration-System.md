@@ -20,13 +20,13 @@ The thermostat responds with zone configuration data:
 {
   "Type": "Response",
   "RT": "Config", 
-  "CFG": "{
+  "CFG": {
     "Zone": 0,
     "MAV": 1023,
     "SPL": [60, 85, 60, 85],
     "MA": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
     "FA": [0,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0]
-  }"
+  }
 }
 ```
 
