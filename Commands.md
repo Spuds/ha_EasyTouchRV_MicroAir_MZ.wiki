@@ -46,7 +46,7 @@ This document describes the primary control settings for the MicroAir EasyZone R
 |--------|-----------|--------------|--------------|----------------------------------------|
 | 1 | Fan Only | `fanOnlySpeed` | `"fanOnly":X` | 0,1,2,3,64,128 |
 | 2 | Cool | `coolFanSpeed` | `"coolFan":X` | 0,1,2,3,64,128 |
-| 3 | Heat | `coolFanSpeed` | `"coolFan":X` | 1,2,3,64,128 |
+| 3 | Heat | `heatFanSpeed` | `"heatFan":X` | 1,2,3,64,128 |
 | 4 | Furnace/Gas | `gasFanSpeed` | `"gasFan":X` | 1,2,3,64,128 |
 | 5 | Heat Pump | `electricFanSpeed` | `"eleFan":X` | 0,1,2,3,64,128 |
 | 6 | Dry | `coolFanSpeed` | `"coolFan":X` | 1,2,3,64,128 |
