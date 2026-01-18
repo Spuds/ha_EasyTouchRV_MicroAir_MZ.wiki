@@ -250,19 +250,6 @@ Indicates whether the thermostat supports Home/Away temperature profiles.
 | [14] | status/error | Bitmask/Integer | Always 0 in tests |
 | [15] | Active state | Integer | 0=idle, 2=cooling, 4=heating, etc. |
 
-### Z_sts[n][15] - Status Bitmask
-
-The 15th element contains zone operational status flags: Only 0,2,4 have been validated, the rest are assumed
-
-| Value | Flag | Meaning |
-|-------|------|---------|
-| 0 | Idle | Zone is idle |
-| 2 | Cooling | Zone is actively cooling |
-| 4 | Heating | Zone is actively heating |
-| 8 | Electric Heat Override | Electric heat override active |
-| 16 | Electric Heat Lockout | Electric heat is locked out |
-| 32 | Auto Heat | Auto-heat mode active |
-
 ---
 
 ## State Flag Usage in the App
