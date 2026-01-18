@@ -259,6 +259,6 @@ Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temper
 | 11 | 1 | Fan setting in furnace heating modes |
 | 12 | 64 | Current actual temperature |
 | 13 | 255 | ??? |
-| 14 | 0 | error |
+| 14 | 0 | Error Code |
 | 15 | 4 |  Active state |
  
