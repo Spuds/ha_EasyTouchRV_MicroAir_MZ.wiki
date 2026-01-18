@@ -245,10 +245,20 @@ Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temper
 
 | Pos | Example | Description |
 |-----|---------|-------------|
-| 0 | 67 | autoHeat |
-| 0 | 67 | autoHeat |
-| 0 | 67 | autoHeat |
-
-[autoHeat, autoCool, coolSP, heatSP, drySP, humiditySP, fanOnly, coolFan, heatFan, autoFan, mode, gasFan, currentTemp, unk, error, activeState]
-  [67, 76, 76, 73, 72, 45, 2, 128, 128, 128, 5, 1, 64, 255, 0, 4]
-```
+| 0 | 67 | Auto mode heat setpoint |
+| 1 | 76 | Auto mode cool setpoint |
+| 2 | 76 | Cool mode setpoint |
+| 3 | 73 | Heat mode setpoint |
+| 4 | 72 | Dry setpoint |
+| 5 | 45 | Dehumidify setpoint |
+| 6 | 2 | Fan setting in fan-only mode |
+| 7 | 128 | Fan setting in cool mode |
+| 8 | 128 | Fan setting in heat modes |
+| 9 | 128 | Fan setting in auto mode |
+| 10 | 5 | User selected mode |
+| 11 | 1 | Fan setting in furnace heating modes |
+| 12 | 64 | Current actual temperature |
+| 13 | 255 | ??? |
+| 14 | 0 | error |
+| 15 | 4 |  Active state |
+ 
