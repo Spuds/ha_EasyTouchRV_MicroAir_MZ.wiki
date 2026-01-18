@@ -2,7 +2,7 @@
 
 This wiki documents a community reverse-engineering effort of the **Micro-Air EasyTouch RV thermostat**, focused on enabling deeper integration with **Home Assistant** and other home automation systems.
 
-The information here is **not official**, **not supported by Micro-Air**, and is based on observation, experimentation, and best-effort interpretation of thermostat behavior.
+The information here is **not official**, **not supported by Micro-Air**, and is based on code review, observation, experimentation, and best-effort interpretation based on thermostat behavior.
 
 ---
 
@@ -69,8 +69,7 @@ The data here was gathered by:
 - Capturing and replaying messages
 - Changing settings on the thermostat and correlating internal values
 - Iteratively testing behavior via Home Assistant integration
-
-This is a living document and may evolve as new discoveries are made.
+- Code review of other integrations and apps
 
 ---
 
