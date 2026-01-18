@@ -6,7 +6,7 @@ This document explains how the MicroAir EasyZone RV thermostat configuration sys
 ## Configuration Request Flow
 
 ### 1. Initial Configuration Request
-When the app starts or connects to a thermostat, it automatically requests configuration for each zone (0-3):
+When you connect to a thermostat, request configuration for each zone (0-3):
 
 **JSON Request Example:**
 ```json
@@ -35,7 +35,7 @@ The thermostat responds with zone configuration data:
 | Field | Description | Purpose |
 |-------|-------------|---------|
 | `Zone` | Zone number (0-3) | Identifies which zone this config applies to |
-| `MAV` | Mode Available bitmask | Defines which modes are supported |
+| `MAV` | Mode Available bitmask | Defines which HVAC modes are supported |
 | `SPL` | Setpoint Limits array | `[minCool, maxCool, minHeat, maxHeat]` |
 | `MA` | Mode Array | Mode-specific settings for each of 16 modes (appears to be unused) |
 | `FA` | Fan Array | Fan speed limits and configuration for each of 16 modes |
