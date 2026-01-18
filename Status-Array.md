@@ -1,7 +1,7 @@
-# MicroAir EasyZone RV - PRM Array Documentation
+# MicroAir EasyZone RV - Status Array Documentation
 
 ## Overview
-The **PRM (Parameters)** array is a data structure included in the device status response. It contains 4 elements that identify zone information, system state flags, and temperature readings. This is reversed engineered and maybe incomplete or just plain wrong.
+The **PRM (Parameters)** array is a data structure included in the device get status response. It contains 4 elements that identify zone information, system state flags, and temperature readings. This is reversed engineered and maybe incomplete or just plain wrong.
 
 ## PRM Array Structure
 
@@ -233,10 +233,16 @@ Compact encoding of zone info, connectivity state, and temperatures
 ```
 
 ### Zone Data
+Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temperatures, and active state
 ```
 "Z_sts": {                     Zone status arrays with detailed state
   "0": [16 elements],          Zone 0 state
   "1": [16 elements]           Zone 1 state
   ...
 }
+```
+### Z_sts Index mapping: 
+```
+[autoHeat, autoCool, coolSP, heatSP, drySP, humiditySP, fanOnly, coolFan, heatFan, autoFan, mode, gasFan, currentTemp, unk, error, activeState]
+  [67, 76, 76, 73, 72, 45, 2, 128, 128, 128, 5, 1, 64, 255, 0, 4]
 ```
