@@ -148,8 +148,6 @@ See the FA array values in the config documentation.  It defines what fan modes 
 }
 ```
 
-## Command Batching System
-
 ### Change Command Structure
 All control changes can be batched and sent as a single JSON message:
 ```json
