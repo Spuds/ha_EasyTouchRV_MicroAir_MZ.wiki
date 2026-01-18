@@ -241,8 +241,14 @@ Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temper
   ...
 }
 ```
-### Z_sts Index mapping: 
-```
+### Zone (Z_sts) index mapping: 
+
+| Pos | Example | Description |
+|-----|---------|-------------|
+| 0 | 67 | autoHeat |
+| 0 | 67 | autoHeat |
+| 0 | 67 | autoHeat |
+
 [autoHeat, autoCool, coolSP, heatSP, drySP, humiditySP, fanOnly, coolFan, heatFan, autoFan, mode, gasFan, currentTemp, unk, error, activeState]
   [67, 76, 76, 73, 72, 45, 2, 128, 128, 128, 5, 1, 64, 255, 0, 4]
 ```
