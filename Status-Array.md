@@ -1,80 +1,17 @@
-# MicroAir EasyZone RV - Status Array Documentation
+# MicroAir EasyZone RV – Status Array Documentation
 
 ## Overview
-The **PRM (Parameters)** array is a data structure included in the device get status response. It contains 4 elements that identify zone information, system state flags, and temperature readings. This is reversed engineered and maybe incomplete or just plain wrong.
 
-## PRM Array Structure
+This document describes the **Get Status** response returned by the MicroAir EasyZone RV thermostat, with a focus on the **PRM (Parameters) array** and related status fields.
 
-```json
-"PRM": [DisplayedZone, FlagsRegister, WeatherTemp, FaceplateTemp]
-```
+> ⚠️ **Note:** This information is reverse-engineered and may be incomplete or inaccurate.
 
-| Index | Field Name | Type | Description |
-|-------|-----------|------|-------------|
-| [0] | DisplayedZone | Integer | Currently displayed zone on the thermostat (0-3) |
-| [1] | FlagsRegister | Bitmask | System state and connectivity flags (8 bits) |
-| [2] | WeatherTemp | Integer | Outdoor/Weather temperature (°F or °C) |
-| [3] | FaceplateTemp | Integer | Indoor/Faceplate temperature (°F or °C) |
+---
 
-## PRM[0] - DisplayedZone
-**Purpose:** Indicates which zone is currently being displayed on the device's faceplate.
+## Get Status Response (Full Example)
 
-**Values:** 0-3 (corresponding to zones 0-3)
+The following is a real device response to a **Get Status** request:
 
-## PRM[1] - Flags Bitmask
-
-The second element is a **bitmask** where each bit represents a system state or connectivity flag:
-
-| Bit | Value | Flag | Description |
-|-----|-------|------|-------------|
-| 0 | 1 | WiFi Connected | Device is connected to WiFi network |
-| 1 | 2 | AWS Connected | Device is connected to AWS IoT |
-| 2 | 4 | Push Notifications | Push notifications are enabled |
-| 3 | 8 | System Power | System is powered on (0=off, 1=on) |
-| 4 | 16 | Schedule Enabled | Temperature schedule is active |
-| 5 | 32 | Aqua Mode | Using water heater icon vs furnace |
-| 6 | 64 | Away Settings | Away/Home mode settings are active |
-| 7 | 128 | Reserved | (unused) |
-
-### PRM[1] Examples
-
-#### Example 1: Basic Operation
-```
-Binary:     00011001
-Decimal:    25
-Flags:      Power + Aqua + AWS (no WiFi, no schedule, no push)
-Meaning:    Device powered on, using AWS IoT (no local WiFi), aqua mode
-```
-
-#### Example 2: System Off
-```
-Binary:     00000000
-Decimal:    0
-Flags:      None
-Meaning:    System completely powered off, offline
-```
-
-#### Example 3: WiFi + Power Only
-```
-Binary:     00001001
-Decimal:    9
-Flags:      WiFi + Power
-Meaning:    Connected via WiFi, system powered on, no cloud connection
-```
-
-## PRM[2] - Weather Temperature
-**Purpose:** Outdoor/weather temperature reading
-
-**Values:** Integer temperature in device's configured unit (°F or °C)
-
-## PRM[3] - Faceplate Temperature
-**Purpose:** Indoor/ambient temperature reading from the device's faceplate sensor
-
-**Values:** Integer temperature in device's configured unit (°F or °C)
-
-## Complete Example
-
-### Real Device Response with PRM Array
 ```json
 {
   "Type": "Response",
@@ -94,187 +31,244 @@ Meaning:    Connected via WiFi, system powered on, no cloud connection
 }
 ```
 
-### Parsed Values
+---
+
+## Fully Parsed Summary
+
 ```
 Device Type (TT):       EasyTouch
-Serial Number (SN):     357xxxxxx (357 Dometic CCC1 variant)
+Serial Number (SN):     357xxxxxx (357 = Dometic CCC1)
 Firmware (REV):         1.0.7.0
 
-DisplayedZone:          0         (Zone 0 showing on faceplate)
-WiFi Connected:         Yes       (Bit 0 = 1)
-AWS Connected:          Yes       (Bit 1 = 2)
-Push Enabled:           No        (Bit 2 = 0)
-System Power:           On        (Bit 3 = 8)
-Schedule Enabled:       No        (Bit 4 = 0)
-Aqua Mode:              No        (Bit 5 = 0)
-Away Settings:          No        (Bit 6 = 0)
+Displayed Zone:         0
+Weather Temperature:    44°F
+Faceplate Temperature:  61°F
 
-Weather Temp:           44°F
-Faceplate Temp:         61°F
+WiFi Connected:         Yes
+AWS Connected:          Yes
+Push Enabled:           No
+System Power:           On
+Schedule Enabled:       No
+Aqua Mode:              No
+Away Settings Active:   No
 
-Alert Limits:           40-90°F
+Alert Limits:           40–90°F
 Configuration Index:    128
 Home/Away Support:      No (hA = 0)
+
+Zone 0 Status           [0-15] 
+Zone 1 Status           [0-15]
 ```
+
+---
+
+## Core Response Header Fields
+
+### Type
+**Value:** `"Response"`  
+Indicates a response message.
+
+### RT – Response Type
+**Value:** `"Status"`  
+Distinguishes status responses from OK or Config responses.
+
+### TT – Device Type
+**Format:** String  
+**Value:** `"EasyTouch"`
+
+### SN – Serial Number
+**Format:** Numeric string  
+**Example:** `"357XXXXXX"`
+
+The first three digits indicate device variant:
+
+| Prefix | Variant |
+| ------ | ------- |
+| 350 | Dometic CCC2 |
+| 351 | Dometic SZ |
+| 354 | Coleman 8000ZC |
+| 355 | Coleman 9000ZC |
+| 356 | Coleman Two-Stage |
+| 357 | Dometic CCC1 |
+| 358 | Atwood |
+| 359 | Dometic multi-zone |
+
+### REV – Firmware Revision
+**Format:** `X.Y.Z.W`  
+**Example:** `1.0.7.0`
+
+---
+
+## PRM Array (Parameters)
+
+The **PRM array** is a compact structure included in the status response that encodes zone display state, connectivity flags, and temperature readings.
+
+```json
+"PRM": [DisplayedZone, FlagsRegister, WeatherTemp, FaceplateTemp]
+```
+
+### PRM Array Structure
+
+| Index | Field Name | Type | Description |
+| ----- | ---------- | ---- | ----------- |
+| [0] | DisplayedZone | Integer | Zone currently shown on the faceplate (0–3) |
+| [1] | FlagsRegister | Bitmask | System state and connectivity flags |
+| [2] | WeatherTemp | Integer | Outdoor / weather temperature |
+| [3] | FaceplateTemp | Integer | Indoor / ambient temperature |
+
+---
+
+## PRM[0] – Displayed Zone
+
+**Purpose:** Indicates which zone is currently displayed on the thermostat.
+
+**Values:**  
+`0–3` (corresponding to zones 0–3)
+
+---
+
+## PRM[1] – Flags Register (Bitmask)
+
+The second PRM element is an **8-bit bitmask** describing system and connectivity state.
+
+### Flag Definitions
+
+| Bit | Value | Flag | Description |
+| --- | ----- | ---- | ----------- |
+| 0 | 1 | WiFi Connected | Connected to local WiFi |
+| 1 | 2 | AWS Connected | Connected to AWS IoT |
+| 2 | 4 | Push Notifications | Push notifications enabled |
+| 3 | 8 | System Power | System powered on |
+| 4 | 16 | Schedule Enabled | Temperature schedule active |
+| 5 | 32 | Aqua Mode | Water heater mode vs furnace |
+| 6 | 64 | Away Settings | Away/Home mode active |
+| 7 | 128 | Reserved | Unused |
+
+### Flags Examples
+
+#### Example: Basic Operation
+```
+Binary:  00011001
+Decimal: 25
+Meaning: Power on, AWS connected, Aqua mode
+```
+
+#### Example: System Off
+```
+Binary:  00000000
+Decimal: 0
+Meaning: Powered off and offline
+```
+
+#### Example: WiFi + Power Only
+```
+Binary:  00001001
+Decimal: 9
+Meaning: WiFi connected, powered on, no cloud
+```
+
+---
+
+## PRM[2] – Weather Temperature
+
+**Purpose:** Outdoor or weather temperature reading.
+
+**Format:** Integer  
+**Units:** °F or °C (based on device configuration)
+
+---
+
+## PRM[3] – Faceplate Temperature
+
+**Purpose:** Indoor ambient temperature measured at the thermostat.
+
+**Format:** Integer  
+**Units:** °F or °C
+
+---
 
 ## Temperature Unit Handling
 
-Both temperature fields reflect the device's configured unit:
-- **Fahrenheit devices**: Values like 32-104 (freezing to 40°C equivalent)
-- **Celsius devices**: Values like 0-40 (freezing to 104°F equivalent)
+Both temperature values follow the device’s configured unit:
 
-## Response Header Fields
+- **Fahrenheit devices:** ~32–104  
+- **Celsius devices:** ~0–40
 
-### TT - Device Type
-**Format:** String
+---
 
-**Values:** "EasyTouch"
+## Additional Status Fields
 
-### SN - Serial Number
-**Format:** String (numeric)
+### alertLL / alertUL
+Lower and upper temperature alert limits.
 
-**Example:** "357XXXXXX"
+### CI – Configuration Index
+**Format:** Integer  
+**Example:** `128`  
+**Purpose:** Unknown.
 
-**Purpose:** Unique device identifier. Used for:
-- Device lookup and pairing
-- First 3 digits indicate variant:
-  - 350: Dometic CCC2
-  - 351: Dometic SZ
-  - 354: Coleman 8000ZC
-  - 355: Coleman 9000ZC
-  - 356: Coleman Two-Stage
-  - 357: Dometic CCC1
-  - 358: Atwood
-  - 359: Dometic multi-zone variant
+---
 
-### REV - Firmware Revision
-**Format:** "X.Y.Z.W" (major.minor.patch.build)
+## hA – Home/Away Support
 
-**Example:** "1.0.7.0"
+| Value | Meaning |
+| ---- | ------- |
+| 0 / false | Not supported |
+| 1 / true | Supported |
+| `{}` | Possibly not supported |
 
-### CI - Configuration Index
-**Format:** Integer
+Indicates whether the thermostat supports Home/Away temperature profiles.
 
-**Example:** 128
+---
 
-**Purpose:** No idea!
+## Z_sts – Zone Status Arrays
 
-## hA - Home/Away Support
+`Z_sts` contains a **16-element array per zone**, encoding setpoints, fan speeds, modes, and operational state.
 
-**Format:** Boolean or Integer (0/1)
-
-**Values:**
-- `0` or `false`: Home/Away mode not supported
-- `1` or `true`: Home/Away mode supported
-- `{}` (empty object): May indicate not supported
-
-**Purpose:** Indicates whether the device supports home/away temperature settings.
-
-## State Flags Usage in App
-
-### WiFi Connected (`& 1`)
-- Indicates local WiFi connectivity
-- Affects connection strategy (WiFi vs BLE)
-
-### AWS Connected (`& 2`)
-- Indicates AWS IoT cloud connectivity
-- Used for remote control capability
-
-### Push Notifications (`& 4`)
-- Indicates push notification capability
-- Used by settings UI to enable/disable push features
-
-### System Power (`& 8`)
-- Indicates system on/off state
-- Controls UI visibility of mode and fan controls
-- Reflected in power button state
-
-### Schedule Enabled (`& 16`)
-- Indicates temperature schedule is active
-- Related to scheduling feature availability
-
-### Aqua Mode (`& 32`)
-- Indicates water heating mode vs furnace mode
-- Changes icon display in mode selection
-- Affects mode naming in UI (e.g., "Aqua" instead of "Gas")
-
-### Away Settings (`& 64`)
-- Indicates away/home mode feature is active
-
-## Complete Status Response Structure
-
-### Core Response Fields
-```
-"Type": "Response"             Response message type
-"RT": "Status"                 Response type (Status vs OK vs Config)
-"TT": "EasyTouch"              Device type identifier
-"SN": "357XXXXXX"              Serial number
-"REV": "1.0.7.0"               Firmware version
-```
-
-### PRM Array
-```
-PRM Array (Parameters):        [Zone, Flags, OutdoorTemp, IndoorTemp]
-   ↓
-Compact encoding of zone info, connectivity state, and temperatures
-```
-
-### Configuration Fields
-```
-"CI": 128                      Configuration Index (Unknown)
-"alertUL": 90                  Upper alert temperature limit
-"alertLL": 40                  Lower alert temperature limit
-```
-
-### Capability Flags
-```
-"hA": 0                        Home/Away mode support (0=not supported, 1=supported)
-                               Note: Can be false/0 or true/1, not just empty object
-```
-
-### Zone Data
-Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temperatures, and active state
-```
-"Z_sts": {                     Zone status arrays with detailed state
-  "0": [16 elements],          Zone 0 state
-  "1": [16 elements]           Zone 1 state
-  ...
+```json
+"Z_sts": {
+  "0": [16 elements],
+  "1": [16 elements]
 }
 ```
-Each zone contains a 16-element array with complete zone state, setpoints, fan speeds, and mode information.
-
-### Z_sts[n] Array Index Reference
 
 | Index | Field Name | Type | Description |
 |-------|-----------|------|-------------|
-| [0] | autoHeatSP | Integer | Auto mode heat setpoint (°F or °C) |
-| [1] | autoCoolSP | Integer | Auto mode cool setpoint (°F or °C) |
-| [2] | coolSP | Integer | Cool mode setpoint (°F or °C) |
-| [3] | heatSP | Integer | Heat mode setpoint (°F or °C) |
-| [4] | drySP | Integer | Dry mode setpoint (°F or °C) |
+| [0] | autoHeatSP | Integer | Auto mode heat setpoint |
+| [1] | autoCoolSP | Integer | Auto mode cool setpoint |
+| [2] | coolSP | Integer | Cool mode setpoint |
+| [3] | heatSP | Integer | Heat mode setpoint |
+| [4] | drySP | Integer | Dry mode setpoint |
 | [5] | rhSP | Integer | Relative humidity setpoint (%) or reserved |
 | [6] | fanOnlySpeed | Integer | Fan-only mode fan speed (0-3 or bitmask) |
 | [7] | coolFanSpeed | Integer | Cool mode fan speed (0-3 or bitmask) |
-| [8] | electricFanSpeed | Integer | Electric/heat strip fan speed (0-3 or bitmask) |
+| [8] | electricFanSpeed | Integer | Electric/heat pump/heat strip fan speed (0-3 or bitmask) |
 | [9] | autoFanSpeed | Integer | Auto mode fan speed (0-3 or bitmask) |
 | [10] | mode | Integer | Current operating mode (0-15, see mode constants) |
 | [11] | gasFanSpeed | Integer | Gas/furnace mode fan speed (0-3 or bitmask) |
-| [12] | ambient | Integer | Current zone ambient temperature (°F or °C) |
+| [12] | ambient | Integer | Current zone ambient temperature |
 | [13] | outsideAirTemp | Integer | Zone outside air temperature reading (255 if not available) |
-| [14] | status | Bitmask | Zone operational status flags (see below) |
+| [14] | status/error | Bitmask/Integer | Always 0 in tests |
 | [15] | Active state | Integer | 0=idle, 2=cooling, 4=heating, etc. |
 
-### Z_sts[n][14] - Status Bitmask
+### Z_sts[n][15] - Status Bitmask
 
-The 14th element contains zone operational status flags:
+The 15th element contains zone operational status flags: Only 0,2,4 have been validated, the rest are assumed
 
-| Bit | Value | Flag | Meaning |
-|-----|-------|------|---------|
-| 0 | 1 | Cycle Active | HVAC cycle currently running |
-| 1 | 2 | Cooling | Zone is actively cooling |
-| 2 | 4 | Heating | Zone is actively heating |
-| 3 | 8 | Electric Heat Override | Electric heat override active |
-| 4 | 16 | Electric Heat Lockout | Electric heat is locked out |
-| 5 | 32 | Auto Heat | Auto-heat mode active |
-| 6-7 | 64-128 | Reserved | Unused |
- 
+| Value | Flag | Meaning |
+|-------|------|---------|
+| 0 | Idle | Zone is idle |
+| 2 | Cooling | Zone is actively cooling |
+| 4 | Heating | Zone is actively heating |
+| 8 | Electric Heat Override | Electric heat override active |
+| 16 | Electric Heat Lockout | Electric heat is locked out |
+| 32 | Auto Heat | Auto-heat mode active |
+
+---
+
+## State Flag Usage in the App
+
+- **WiFi / AWS:** Determines local vs cloud control paths  
+- **System Power:** Controls UI availability  
+- **Schedule Enabled:** Enables scheduling UI  
+- **Aqua Mode:** Changes icons and naming  
+- **Away Settings:** Enables Home/Away controls  
