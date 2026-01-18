@@ -262,7 +262,7 @@ Each zone contains a 16-element array with complete zone state, setpoints, fan s
 | [12] | ambient | Integer | Current zone ambient temperature (°F or °C) |
 | [13] | outsideAirTemp | Integer | Zone outside air temperature reading (255 if not available) |
 | [14] | status | Bitmask | Zone operational status flags (see below) |
-| [15] | reserved | Integer | Reserved for future use (typically 0) |
+| [15] | Active state | Integer | 0=idle, 2=cooling, 4=heating, etc. |
 
 ### Z_sts[n][14] - Status Bitmask
 
