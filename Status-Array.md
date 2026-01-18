@@ -241,24 +241,40 @@ Z_sts is a 16-element integer array, per zone, encoding setpoints, modes, temper
   ...
 }
 ```
-### Zone (Z_sts) index mapping: 
+Each zone contains a 16-element array with complete zone state, setpoints, fan speeds, and mode information.
 
-| Pos | Example | Description |
-|-----|---------|-------------|
-| 0 | 67 | Auto mode heat setpoint |
-| 1 | 76 | Auto mode cool setpoint |
-| 2 | 76 | Cool mode setpoint |
-| 3 | 73 | Heat mode setpoint |
-| 4 | 72 | Dry setpoint |
-| 5 | 45 | Dehumidify setpoint |
-| 6 | 2 | Fan setting in fan-only mode |
-| 7 | 128 | Fan setting in cool mode |
-| 8 | 128 | Fan setting in heat modes |
-| 9 | 128 | Fan setting in auto mode |
-| 10 | 5 | User selected mode |
-| 11 | 1 | Fan setting in furnace heating modes |
-| 12 | 64 | Current actual temperature |
-| 13 | 255 | ??? |
-| 14 | 0 | Error Code |
-| 15 | 4 |  Active state |
+### Z_sts[n] Array Index Reference
+
+| Index | Field Name | Type | Description |
+|-------|-----------|------|-------------|
+| [0] | autoHeatSP | Integer | Auto mode heat setpoint (°F or °C) |
+| [1] | autoCoolSP | Integer | Auto mode cool setpoint (°F or °C) |
+| [2] | coolSP | Integer | Cool mode setpoint (°F or °C) |
+| [3] | heatSP | Integer | Heat mode setpoint (°F or °C) |
+| [4] | drySP | Integer | Dry mode setpoint (°F or °C) |
+| [5] | rhSP | Integer | Relative humidity setpoint (%) or reserved |
+| [6] | fanOnlySpeed | Integer | Fan-only mode fan speed (0-3 or bitmask) |
+| [7] | coolFanSpeed | Integer | Cool mode fan speed (0-3 or bitmask) |
+| [8] | electricFanSpeed | Integer | Electric/heat strip fan speed (0-3 or bitmask) |
+| [9] | autoFanSpeed | Integer | Auto mode fan speed (0-3 or bitmask) |
+| [10] | mode | Integer | Current operating mode (0-15, see mode constants) |
+| [11] | gasFanSpeed | Integer | Gas/furnace mode fan speed (0-3 or bitmask) |
+| [12] | ambient | Integer | Current zone ambient temperature (°F or °C) |
+| [13] | outsideAirTemp | Integer | Zone outside air temperature reading (255 if not available) |
+| [14] | status | Bitmask | Zone operational status flags (see below) |
+| [15] | reserved | Integer | Reserved for future use (typically 0) |
+
+### Z_sts[n][14] - Status Bitmask
+
+The 14th element contains zone operational status flags:
+
+| Bit | Value | Flag | Meaning |
+|-----|-------|------|---------|
+| 0 | 1 | Cycle Active | HVAC cycle currently running |
+| 1 | 2 | Cooling | Zone is actively cooling |
+| 2 | 4 | Heating | Zone is actively heating |
+| 3 | 8 | Electric Heat Override | Electric heat override active |
+| 4 | 16 | Electric Heat Lockout | Electric heat is locked out |
+| 5 | 32 | Auto Heat | Auto-heat mode active |
+| 6-7 | 64-128 | Reserved | Unused |
  
