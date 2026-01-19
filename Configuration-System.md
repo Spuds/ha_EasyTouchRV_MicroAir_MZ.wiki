@@ -6,7 +6,7 @@ This document explains how the MicroAir EasyZone RV thermostat configuration sys
 ## Configuration Request Flow
 
 ### 1. Initial Configuration Request
-When you connect to a thermostat, request configuration for each zone (0-3):
+When you connect to a thermostat, request configuration for each zone (0-3) using **Get Config**:
 
 **JSON Request Example:**
 ```json
