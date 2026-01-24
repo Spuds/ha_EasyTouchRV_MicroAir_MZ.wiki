@@ -38,7 +38,7 @@ Start here, then dive deeper:
 - **[Configuration & System](Configuration-Array)**  
   System-level configuration values, flags, and feature detection.
 
-- **[PRM Array](PRM-Array)**  
+- **[PRM Array](Status-Array)**  
   Breakdown of the PRM data structure, offsets, and inferred meanings.
 
 ---
