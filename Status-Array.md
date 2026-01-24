@@ -248,7 +248,18 @@ Indicates whether the thermostat supports Home/Away temperature profiles.
 | [12] | ambient | Integer | Current zone ambient temperature |
 | [13] | outsideAirTemp | Integer | Zone outside air temperature reading (255 if not available) |
 | [14] | status/error | Bitmask/Integer | Always 0 in tests |
-| [15] | Active state | Integer | 0=idle, 2=cooling, 4=heating, etc. |
+| [15] | Active state | Bitmask/Integer | 0=idle, 2=cooling, 4=heating, etc. |
+
+### Z_sts[15] Active State
+Most likely a bitmask, known values are 0,2,4 based on 357 data
+| Bit | Value | Mask | Flag | Meaning |
+|-----|-------|----|------|---------|
+| 0 | 1 | status & 1 | Cycle Active | HVAC cycle currently running |
+| 1 | 2 | status & 2 | Cooling | Zone is actively cooling |
+| 2 | 4 | status & 4 | Heating | Zone is actively heating |
+| 3 | 8 | status & 8 | ??? | ??? |
+| 4 | 16 | status & 16 | ??? | ??? |
+| 5 | 32 | status & 32 | Auto Heat? | Auto-heat mode active? |
 
 ---
 
