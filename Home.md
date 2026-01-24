@@ -35,10 +35,10 @@ Start here, then dive deeper:
 - **[Commands](Commands)**  
   Known command IDs, payload formats, and observed behavior.
 
-- **[Configuration & System](Configuration-Array)**  
+- **[Configuration Array](Configuration-Array)**  
   System-level configuration values, flags, and feature detection.
 
-- **[PRM Array](Status-Array)**  
+- **[Status Array](Status-Array)**  
   Breakdown of the PRM data structure, offsets, and inferred meanings.
 
 ---
