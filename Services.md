@@ -41,7 +41,7 @@ Send raw mode integers and fan speed values directly to a zone, bypassing normal
 
 ### Test Specific Mode by MAC Address
 ```yaml
-service: micro_air_easytouch_mz.test_set_mode
+action: micro_air_easytouch_mz.test_set_mode
 data:
   address: "AA:BB:CC:DD:EE:FF"
   zone: 0
@@ -50,7 +50,7 @@ data:
 ```
 ### Test Mode via Entity ID
 ```yaml
-service: micro_air_easytouch_mz.test_set_mode
+action: micro_air_easytouch_mz.test_set_mode
 data:
   entity_id: climate.easytouch_zone_0
   zone: 0
@@ -58,7 +58,7 @@ data:
 ```
 ### Test Fan Speeds
 ```yaml
-service: micro_air_easytouch_mz.test_set_mode
+action: micro_air_easytouch_mz.test_set_mode
 data:
   address: "AA:BB:CC:DD:EE:FF"
   zone: 1
@@ -80,14 +80,14 @@ When not provided `type` defaults to `Get Status`
 
 ### Get Device Status
 ```yaml
-service: micro_air_easytouch_mz.test_get_status
+action: micro_air_easytouch_mz.test_get_status
 data:
   address: "AA:BB:CC:DD:EE:FF"
   zone: 0
 ```
 ### Custom Command Type
 ```yaml
-service: micro_air_easytouch_mz.test_get_status
+action: micro_air_easytouch_mz.test_get_status
 data:
   address: "AA:BB:CC:DD:EE:FF"
   zone: 0
@@ -106,7 +106,7 @@ Send arbitrary Change commands with custom key-value pairs. Most flexible servic
 
 ### Test Custom Temperature Setpoint
 ```yaml
-service: micro_air_easytouch_mz.test_send_changes
+action: micro_air_easytouch_mz.test_send_changes
 data:
   address: "AA:BB:CC:DD:EE:FF"
   zone: 0
@@ -116,7 +116,7 @@ data:
 ```
 ### Test Multiple Parameters
 ```yaml
-service: micro_air_easytouch_mz.test_send_changes
+action: micro_air_easytouch_mz.test_send_changes
 data:
   entity_id: climate.easytouch_zone_1
   zone: 1
@@ -128,7 +128,7 @@ data:
 ```
 ### Zone Configuration Test
 ```yaml
-service: micro_air_easytouch_mz.test_send_changes
+action: micro_air_easytouch_mz.test_send_changes
 data:
   entity_id: climate.easytouch_zone_0
   zone: 0
